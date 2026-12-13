@@ -1,0 +1,10 @@
+# The CI on this machine (cid): what runs on every PR and main commit, and what a session runs before a push.
+default_local = "checks"
+pre_push = "checks"
+
+[job.checks]
+run = "npx tsc --noEmit && npm test"
+description = "the typecheck and the unit tests (vitest)"
+
+[skip]
+paths = ["*.md", "LICENSE"]
